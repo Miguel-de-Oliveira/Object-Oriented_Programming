@@ -21,7 +21,7 @@ public class AppTermometroDigital {
 				+ "Temperatura aferida: %.2f \n"
 				+ "Diagnóstico: %s", 
 				td.getNrSerie(), td.getTipo(), td.getTemperatura(), td.getDiagnostico());
-		
+		input.close();
 	
 		
 	}

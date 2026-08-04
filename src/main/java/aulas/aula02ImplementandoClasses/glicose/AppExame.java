@@ -15,7 +15,7 @@ public class AppExame {
 		
 		System.out.print("----Resultado do Exame----\n");
 		System.out.printf("Id: %d \nNível da Glicose: %d mg/dL \nResultado: %s", exame.id, exame.nivelGlicose, exame.obterDiagnostico());
-
+		input.close();
 	}
 
 }
