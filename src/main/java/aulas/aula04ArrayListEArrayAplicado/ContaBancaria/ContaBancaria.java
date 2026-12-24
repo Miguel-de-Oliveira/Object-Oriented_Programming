@@ -2,19 +2,19 @@ package aulas.aula04ArrayListEArrayAplicado.ContaBancaria;
 
 public class ContaBancaria {
 	
-	private int idConta;
+	private int    idConta;
 	private String agencia;
 	private String numeroConta;
-	private char tipo;
+	private char   tipo;
 	private double limiteCredito;
 	private double saldo;
 	
 	public ContaBancaria(int idConta, String numeroConta, char tipo, double limiteCredito) {
-		this.idConta = idConta;
-		this.numeroConta = numeroConta;
-		this.tipo = tipo;
+		this.idConta 	   = idConta;
+		this.numeroConta   = numeroConta;
+		this.tipo 		   = tipo;
 		this.limiteCredito = limiteCredito;
-		this.saldo = 0;
+		this.saldo 		   = 0;
 	}
 	
 	public boolean alteraLimite(double valor) {
@@ -62,14 +62,28 @@ public class ContaBancaria {
 	public boolean registraSaque(double valor) {
 		
 		if(this.tipo == 'N') {
-			if(this.saldo < valor) {
-				this.saldo -= valor;		
+			if(this.saldo >= valor) {
+				this.saldo -= valor;
+				return true;
 			}
-			return true;
+			if(this.saldo < valor){
+				System.out.println("Somente saque igual ou menor ao saldo.");
+				return false;
+			}	
 		}
 		else if(this.tipo == 'E') {
-			this.saldo -= valor;
-			return true;
+			if(this.saldo > 0 && this.saldo <= valor){
+				this.saldo -= valor;
+				return true;
+			}
+			if (valor > 0 && this.saldo - valor >= -this.limiteCredito) {//limite de crédito é negativo
+   				this.saldo -= valor;
+    			return true;
+			}
+			else{
+				System.out.println("Valor selecionado acima do limite de crédito. Escolha um valor menor.");
+				return false;
+			}
 		}
 		return false;
 	}
