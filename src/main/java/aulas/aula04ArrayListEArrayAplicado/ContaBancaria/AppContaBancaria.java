@@ -44,14 +44,32 @@ public class AppContaBancaria {
 						
 						contaEncontrada = true;
 						
+						//Depósito
 						System.out.println("Digite o valor que você quer depositar: ");
-						double valor = input.nextDouble();
-						conta.registraDeposito(valor);
+						double valorDeposito = input.nextDouble();
+						conta.registraDeposito(valorDeposito);
 						
 						System.out.println("Identificador: " + conta.getIdConta()
 										 + "\nSaldo      : R$" + conta.getSaldo() 
 										 + "\n ---DEPÓSITO EFETUADO!---");
-						break;
+
+
+						//Saque	
+						System.out.println("Digite o valor que queres sacar: ");
+						double valorSaque = input.nextDouble();
+						boolean saque = conta.registraSaque(valorSaque);
+
+						if(saque){
+							System.out.println("Identificador: " + conta.getIdConta()
+										+ "\nSaldo       : " + conta.getSaldo()
+										+ "\n ----SAQUE EFETUADO!---");
+							break;
+						}
+						else{
+							System.out.println("Saldo insuficiente!\n");
+							break;
+						}
+		 
 					}
 					
 				}
